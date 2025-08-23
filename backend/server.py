@@ -59,6 +59,10 @@ def prepare_for_mongo(data):
 def parse_from_mongo(item):
     """Parse ISO strings back to date/time objects from MongoDB"""
     if isinstance(item, dict):
+        # Remove MongoDB _id field
+        if '_id' in item:
+            del item['_id']
+            
         for key, value in item.items():
             if key.endswith('_at') and isinstance(value, str):
                 try:
