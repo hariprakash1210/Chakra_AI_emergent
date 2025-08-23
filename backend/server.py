@@ -92,7 +92,9 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
     """Get current authenticated user"""
     try:
         payload = jwt.decode(credentials.credentials, JWT_SECRET, algorithms=[JWT_ALGORITHM])
+        print(f"DEBUG: JWT payload: {payload}")
         user = await db.users.find_one({"id": payload['user_id']})
+        print(f"DEBUG: User lookup for {payload['user_id']}: {user is not None}")
         if not user:
             raise HTTPException(status_code=401, detail="User not found")
         
