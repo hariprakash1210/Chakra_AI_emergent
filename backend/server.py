@@ -240,8 +240,7 @@ async def signup(user_data: UserCreate):
         timezone=user_data.timezone
     )
     
-    user_dict = prepare_for_mongo(user.dict(exclude_unset=True))
-    # Manually add password_hash since it's excluded from dict()
+    user_dict = prepare_for_mongo(user.dict())
     user_dict['password_hash'] = password_hash
     await db.users.insert_one(user_dict)
     
