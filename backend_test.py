@@ -115,6 +115,8 @@ class ChakraAITester:
         
         if success and isinstance(response, dict):
             if 'access_token' in response:
+                # Update the token for subsequent tests
+                self.token = response['access_token']
                 return self.log_test("User Login", True, "Login successful")
             else:
                 return self.log_test("User Login", False, "Missing access token")
