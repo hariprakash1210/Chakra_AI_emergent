@@ -87,10 +87,28 @@ class ChakraAITester:
             return self.log_test("User Signup", False, str(response))
 
     def test_user_login(self):
-        """Test user login"""
+        """Test user login with a fresh user"""
+        # Create a new user specifically for login test
+        login_email = f"login_test_{int(time.time())}@example.com"
+        login_password = "LoginTest123!"
+        
+        # First create the user
+        signup_data = {
+            "email": login_email,
+            "phone": "+1234567891",
+            "name": "Login Test User",
+            "password": login_password,
+            "timezone": "UTC"
+        }
+        
+        signup_success, signup_response = self.make_request('POST', '/auth/signup', signup_data, 200)
+        if not signup_success:
+            return self.log_test("User Login", False, f"Failed to create user for login test: {signup_response}")
+        
+        # Now test login
         login_data = {
-            "email": self.test_user_email,
-            "password": self.test_user_password
+            "email": login_email,
+            "password": login_password
         }
         
         success, response = self.make_request('POST', '/auth/login', login_data, 200)
