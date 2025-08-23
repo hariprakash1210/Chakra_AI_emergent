@@ -253,13 +253,6 @@ async def signup(user_data: UserCreate):
 @api_router.post("/auth/login", response_model=TokenResponse)
 async def login(login_data: UserLogin):
     user = await db.users.find_one({"email": login_data.email})
-    print(f"DEBUG: Login attempt for {login_data.email}")
-    print(f"DEBUG: User found: {user is not None}")
-    if user:
-        print(f"DEBUG: User has password_hash: {'password_hash' in user}")
-        if 'password_hash' in user:
-            print(f"DEBUG: Password verification: {verify_password(login_data.password, user['password_hash'])}")
-    
     if not user or 'password_hash' not in user or not verify_password(login_data.password, user['password_hash']):
         raise HTTPException(status_code=401, detail="Invalid credentials")
     
