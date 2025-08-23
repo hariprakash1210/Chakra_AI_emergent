@@ -91,6 +91,13 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
         user = await db.users.find_one({"id": payload['user_id']})
         if not user:
             raise HTTPException(status_code=401, detail="User not found")
+        
+        # Remove MongoDB _id field and ensure password_hash is present
+        if '_id' in user:
+            del user['_id']
+        if 'password_hash' not in user:
+            user['password_hash'] = ''  # Add empty password_hash for model validation
+            
         return User(**user)
     except ExpiredSignatureError:
         raise HTTPException(status_code=401, detail="Token expired")
