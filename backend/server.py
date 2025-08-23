@@ -250,6 +250,10 @@ async def login(login_data: UserLogin):
     if not user or not verify_password(login_data.password, user['password_hash']):
         raise HTTPException(status_code=401, detail="Invalid credentials")
     
+    # Remove MongoDB _id field for model creation
+    if '_id' in user:
+        del user['_id']
+        
     user_obj = User(**user)
     token = create_jwt_token(user_obj.id, user_obj.email)
     
