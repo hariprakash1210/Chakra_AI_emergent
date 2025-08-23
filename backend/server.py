@@ -518,6 +518,8 @@ async def update_profile(name: Optional[str] = None, phone: Optional[str] = None
         )
     
     updated_user = await db.users.find_one({"id": current_user.id})
+    if '_id' in updated_user:
+        del updated_user['_id']
     return UserResponse(**updated_user)
 
 # Subscription endpoints
