@@ -13,7 +13,6 @@ from datetime import datetime, timezone, date, time
 import bcrypt
 import jwt
 from jwt.exceptions import ExpiredSignatureError, InvalidTokenError
-from jwt.exceptions import ExpiredSignatureError, InvalidTokenError
 from emergentintegrations.payments.stripe.checkout import StripeCheckout, CheckoutSessionResponse, CheckoutStatusResponse, CheckoutSessionRequest
 
 ROOT_DIR = Path(__file__).parent
