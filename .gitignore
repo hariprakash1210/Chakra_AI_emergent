@@ -78,3 +78,19 @@ agenthub/agents/youtube/db
 
 # Mobile development
 android-sdk/ 
+
+# env / secrets
+.env
+backend/.env
+frontend/.env
+
+# venv / caches
+backend/.venv/
+backend/__pycache__/
+
+# node
+frontend/node_modules/
+frontend/build/
+
+# emergent workspace cache (if present)
+.emergent/
